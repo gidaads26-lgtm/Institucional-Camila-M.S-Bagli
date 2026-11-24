@@ -33,9 +33,9 @@ DADOS = {
     "INSTAGRAM_URL": "https://www.instagram.com/camilamirandabagli/",
     "CIDADE_UF": "Ribas do Rio Pardo/MS",
     "LOCAL_NOME": "Saúde & Cia",
-    "ENDERECO_RUA": "R. Júlio Lorenzoni, 122, Sala 03",
-    "ENDERECO_BAIRRO": "Santos Dummont",
-    "ENDERECO_CEP": "79180-000",
+    "ENDERECO_RUA": "Rua Júlio Lorenzoni, 122",
+    "ENDERECO_BAIRRO": "Santos Dumont",
+    "ENDERECO_CEP": "79182-062",
     # Número do CREFITO. Vazio: a linha não aparece no site. Preenchido: aparece no rodapé.
     "CREFITO": "",
 }
@@ -111,6 +111,8 @@ def main():
     d["FOTO_HERO"] = foto_base64("hero.jpg", 900, 82)
     d["FOTO_SOBRE"] = foto_base64("sobre.jpg", 800, 80)
     d["FOTO_LOCAL"] = foto_base64("consultorio.jpg", 900, 80)
+    d["FOTO_SALA"] = foto_base64("sala.jpg", 900, 74)
+    d["FOTO_MACA"] = foto_base64("maca.jpg", 900, 74)
 
     html = (AQUI / "template.html").read_text(encoding="utf-8")
     for chave, valor in d.items():

@@ -335,10 +335,35 @@ h3{font-size:1.3rem;line-height:1.25}
 .etapa p{color:var(--suave);margin:0;font-size:1.04rem}
 
 /* local */
-.local .grade{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:1.25rem;margin-top:3rem;align-items:center}
-.foto-local{margin:0;border-radius:var(--canto) var(--canto) var(--canto-grande) var(--canto);overflow:hidden;background:var(--ameixa)}
-.foto-local img{width:100%;height:auto}
-.cartoes-local{display:grid;gap:1.25rem;align-content:start}
+/* local: mosaico com a fachada alta, a sala larga e a maca, mais os cartoes */
+.local .grade{
+  display:grid;gap:1rem;margin-top:3rem;text-align:left;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  grid-template-rows:22rem 17.5rem auto;
+  grid-template-areas:"fachada sala sala" "fachada maca endereco" "online online online";
+}
+.galeria,.cartoes-local{display:contents}
+.galeria{list-style:none;margin:0;padding:0}
+.f-fachada{grid-area:fachada}
+.f-sala{grid-area:sala}
+.f-maca{grid-area:maca}
+.endereco{grid-area:endereco}
+.online{grid-area:online}
+.foto-local{position:relative;margin:0;overflow:hidden;background:var(--ameixa);border-radius:var(--canto) var(--canto) var(--canto-grande) var(--canto)}
+.foto-local img{width:100%;height:100%;object-fit:cover}
+.f-fachada img{object-position:38% 50%}
+.f-sala img{object-position:50% 32%}
+.f-maca img{object-position:50% 62%}
+.legenda{
+  position:absolute;left:1rem;bottom:1rem;padding:.45rem .85rem;
+  font-size:.86rem;font-weight:600;line-height:1.2;color:var(--ameixa);
+  background:rgba(255,253,251,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:.45rem .45rem 1rem .45rem;
+}
+.local .endereco{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.local .online{display:flex;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap}
+.local .online h3{margin:0;flex:none}
+.local .online p{flex:1 1 22rem}
 .endereco,.online{padding:1.75rem 1.6rem;border-radius:var(--canto) var(--canto) var(--canto-grande) var(--canto)}
 .endereco{background:var(--ameixa);color:var(--suave-ameixa)}
 .endereco h3{color:var(--giz);margin-bottom:.75rem}
@@ -514,6 +539,8 @@ h3{font-size:1.3rem;line-height:1.25}
   .js .foto-local[data-revela].dentro,.js .foto-sobre[data-revela].dentro{clip-path:inset(0 0 0 0)}
   .js .foto-local img,.js .foto-sobre img{scale:1.18;transition:scale 1.6s var(--ease)}
   .js .dentro > img{scale:1}
+  .js .foto-local .legenda{opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease) .7s, transform .7s var(--ease) .7s}
+  .js .foto-local.dentro .legenda{opacity:1;transform:none}
 
   /* objetivos: a linha se desenha e o icone gira para o lugar */
   .js .objetivos li::before{transform:scaleX(0);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms + .1s)}
@@ -594,7 +621,13 @@ h3{font-size:1.3rem;line-height:1.25}
   .trilho{display:block;left:1.4rem;right:auto;top:1rem;bottom:1rem;width:2px;height:auto}
   .trilho i{transform:scaleY(var(--p,0));transform-origin:top}
   .etapa{padding:0 0 0 4.2rem}
-  .local .grade{grid-template-columns:1fr}
+  .local .grade{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none}
+  .galeria{display:flex}
+  .galeria > li{flex:0 0 84%;height:24rem}
+  .cartoes-local{display:grid;gap:1rem}
+  .local .endereco,.local .online{grid-area:auto}
+  .local .online{display:block}
+  .local .online h3{margin-bottom:.6rem}
   .sobre .wrap{grid-template-columns:1fr}
   .foto-sobre{max-width:18rem}
     .sobre .acoes .btn{flex:1 1 100%}
@@ -617,6 +650,9 @@ h3{font-size:1.3rem;line-height:1.25}
   .final .linha-cta .btn{padding-inline:.6rem;font-size:.86rem}
 }
 @media (min-width:760px) and (max-width:1023px){
+  .local .grade{grid-template-columns:repeat(2, minmax(0,1fr));grid-template-rows:20rem 16rem auto;grid-template-areas:"fachada sala" "fachada maca" "endereco online"}
+  .local .online{display:block}
+  .local .online h3{margin-bottom:.6rem}
   .pilares,.temas{grid-template-columns:repeat(3,1fr);gap:1rem}
   .pilar,.tema{padding:1.5rem 1.25rem 1.9rem}
   .hero .wrap{grid-template-columns:1.15fr .85fr}
@@ -806,7 +842,11 @@ h3{font-size:1.3rem;line-height:1.25}
       <h2 id="t-local" data-revela>Atendimento em {{CIDADE_UF}}</h2>
       <p class="intro" data-revela>Um espaço reservado e acolhedor, pensado para você chegar no seu tempo e se sentir à vontade para falar.</p>
       <div class="grade">
-        <figure class="foto-local" data-revela><img src="{{FOTO_LOCAL}}" alt="Fachada do prédio da clínica {{LOCAL_NOME}}, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"></figure>
+        <ul class="galeria carrossel" data-carrossel role="list" aria-label="Fotos do local de atendimento">
+          <li class="foto-local f-fachada" data-revela><img src="{{FOTO_LOCAL}}" alt="Fachada do prédio da clínica {{LOCAL_NOME}}, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"><span class="legenda">A fachada</span></li>
+          <li class="foto-local f-sala" data-revela><img src="{{FOTO_SALA}}" alt="Sala de atendimento com mesa de madeira, poltronas de couro, estante com plantas e a maca ao fundo" width="1000" height="750"><span class="legenda">Sala de atendimento</span></li>
+          <li class="foto-local f-maca" data-revela><img src="{{FOTO_MACA}}" alt="Maca com travesseiro branco, cortinas claras, planta e luz suave na sala de terapias" width="1000" height="874"><span class="legenda">Espaço das terapias</span></li>
+        </ul>
         <div class="cartoes-local">
           <div class="endereco caixa" data-revela>
             <h3>{{LOCAL_NOME}}</h3>
