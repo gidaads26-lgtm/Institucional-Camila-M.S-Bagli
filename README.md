@@ -4,7 +4,8 @@ Site institucional de uma página: Fisioterapeuta e Terapeuta Integrativa, Ribas
 
 ## Arquivos
 
-- `index.html`: o site pronto, com CSS, JavaScript e fotos embutidos. É o arquivo que vai para a hospedagem.
+- `index.html`: o site pronto, com CSS e JavaScript embutidos.
+- `fotos/`: as fotos otimizadas que o `index.html` usa (geradas pelo `build.py`). Ficam fora do HTML para a página carregar rápido e o WhatsApp conseguir montar a prévia do link.
 - `og-image.jpg`: imagem que aparece ao compartilhar o link (WhatsApp, Instagram, Facebook).
 - `apple-touch-icon.png` e `favicon-32.png`: ícones do site.
 - `fonte/`: tudo o que gera o site.
@@ -25,8 +26,8 @@ python3 gerar_imagens.py
 python3 build.py
 ```
 
-4. Suba para a hospedagem os quatro arquivos da raiz: `index.html`, `og-image.jpg`, `apple-touch-icon.png` e `favicon-32.png`.
+4. Suba para a hospedagem os arquivos da raiz: `index.html`, a pasta `fotos/`, `og-image.jpg`, `apple-touch-icon.png` e `favicon-32.png`.
 
-Quando trocar a imagem de compartilhamento, mude `?v=1` para `?v=2` no `template.html` para o WhatsApp buscar a versão nova.
+Quando trocar a imagem de compartilhamento, aumente o número em `?v=3` no `template.html` e no `build.py` para o WhatsApp buscar a versão nova.
 
 Requisitos: Python 3 com Pillow (`pip install pillow`).

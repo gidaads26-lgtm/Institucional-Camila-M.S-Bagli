@@ -14,8 +14,8 @@
 <meta property="og:title" content="{{TITULO}}">
 <meta property="og:description" content="{{DESCRICAO}}">
 <meta property="og:url" content="{{DOMINIO}}/">
-<meta property="og:image" content="{{DOMINIO}}/og-image.jpg?v=2">
-<meta property="og:image:secure_url" content="{{DOMINIO}}/og-image.jpg?v=2">
+<meta property="og:image" content="{{DOMINIO}}/og-image.jpg?v=3">
+<meta property="og:image:secure_url" content="{{DOMINIO}}/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,12 +23,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{TITULO}}">
 <meta name="twitter:description" content="{{DESCRICAO}}">
-<meta name="twitter:image" content="{{DOMINIO}}/og-image.jpg?v=2">
+<meta name="twitter:image" content="{{DOMINIO}}/og-image.jpg?v=3">
 <meta name="twitter:image:alt" content="Foto de {{NOME}}, {{PROFISSAO}} em {{CIDADE_UF}}">
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
+<link rel="preload" as="image" href="{{FOTO_HERO}}" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
@@ -835,9 +836,9 @@ h3{font-size:1.3rem;line-height:1.25}
       <p class="intro" data-revela>Um espaço reservado e acolhedor, pensado para você chegar no seu tempo e se sentir à vontade para falar.</p>
       <div class="grade">
         <ul class="galeria carrossel" data-carrossel role="list" aria-label="Fotos do local de atendimento">
-          <li class="foto-local f-fachada" data-revela><img src="{{FOTO_LOCAL}}" alt="Fachada do prédio da clínica {{LOCAL_NOME}}, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"><span class="legenda">A fachada</span></li>
-          <li class="foto-local f-sala" data-revela><img src="{{FOTO_SALA}}" alt="Sala de atendimento com mesa de madeira, poltronas de couro, estante com plantas e a maca ao fundo" width="1000" height="750"><span class="legenda">Sala de atendimento</span></li>
-          <li class="foto-local f-maca" data-revela><img src="{{FOTO_MACA}}" alt="Maca com travesseiro branco, cortinas claras, planta e luz suave na sala de terapias" width="1000" height="874"><span class="legenda">Espaço das terapias</span></li>
+          <li class="foto-local f-fachada" data-revela><img src="{{FOTO_LOCAL}}" loading="lazy" decoding="async" alt="Fachada do prédio da clínica {{LOCAL_NOME}}, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"><span class="legenda">A fachada</span></li>
+          <li class="foto-local f-sala" data-revela><img src="{{FOTO_SALA}}" loading="lazy" decoding="async" alt="Sala de atendimento com mesa de madeira, poltronas de couro, estante com plantas e a maca ao fundo" width="1000" height="750"><span class="legenda">Sala de atendimento</span></li>
+          <li class="foto-local f-maca" data-revela><img src="{{FOTO_MACA}}" loading="lazy" decoding="async" alt="Maca com travesseiro branco, cortinas claras, planta e luz suave na sala de terapias" width="1000" height="874"><span class="legenda">Espaço das terapias</span></li>
         </ul>
         <div class="cartoes-local">
           <div class="endereco caixa" data-revela>
@@ -858,7 +859,7 @@ h3{font-size:1.3rem;line-height:1.25}
   <section class="secao sobre" id="sobre" aria-labelledby="t-sobre" style="padding-top:clamp(1rem,3vw,2rem)">
     <div class="wrap">
       <figure class="foto-sobre" data-revela>
-        <img src="{{FOTO_SOBRE}}" alt="{{NOME}} de terninho branco, sorrindo, em fundo escuro" width="800" height="1000">
+        <img src="{{FOTO_SOBRE}}" loading="lazy" decoding="async" alt="{{NOME}} de terninho branco, sorrindo, em fundo escuro" width="800" height="1000">
       </figure>
       <div>
         <p class="rotulo" data-revela>Sobre mim</p>

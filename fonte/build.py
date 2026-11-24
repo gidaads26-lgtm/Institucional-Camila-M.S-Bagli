@@ -42,7 +42,7 @@ DADOS = {
 
 # Endereço onde o site está publicado (sem barra no final).
 # Ao trocar pelo domínio definitivo, rode build.py de novo e suba os arquivos.
-DOMINIO = "https://insticamilabagli.vercel.app"
+DOMINIO = "https://camilabagliterapiasintegrativas.vercel.app"
 
 # Depoimentos: o Código de Ética do COFFITO (Res. 424/2013, art. 10, V)
 # veda o uso de mensagens de pacientes na divulgação. Por isso o site
@@ -56,13 +56,19 @@ AQUI = pathlib.Path(__file__).resolve().parent
 SAIDA = AQUI.parent / "index.html"
 
 
-def foto_base64(nome, largura_max=1000, qualidade=80):
+def foto_arquivo(nome, largura_max=1000, qualidade=80):
+    """Salva a foto otimizada em fotos/ ao lado do index.html e devolve o caminho relativo.
+
+    As fotos ficam fora do HTML para a página continuar leve: o WhatsApp e as redes
+    sociais leem o começo da página para montar a prévia e desistem de páginas pesadas.
+    """
     im = Image.open(AQUI / "fotos" / nome).convert("RGB")
     if im.width > largura_max:
         im = im.resize((largura_max, round(im.height * largura_max / im.width)), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=qualidade, optimize=True, progressive=True)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    destino = SAIDA.parent / "fotos"
+    destino.mkdir(exist_ok=True)
+    im.save(destino / nome, "JPEG", quality=qualidade, optimize=True, progressive=True)
+    return "fotos/" + nome
 
 
 def wa(msg):
@@ -92,7 +98,7 @@ def main():
         "name": d["NOME"],
         "description": d["DESCRICAO"],
         "url": DOMINIO + "/",
-        "image": DOMINIO + "/og-image.jpg?v=2",
+        "image": DOMINIO + "/og-image.jpg?v=3",
         "telephone": "+" + d["WHATSAPP"],
         "address": {
             "@type": "PostalAddress",
@@ -108,11 +114,11 @@ def main():
     }
     d["JSONLD"] = json.dumps(jsonld, ensure_ascii=False)
 
-    d["FOTO_HERO"] = foto_base64("hero.jpg", 900, 82)
-    d["FOTO_SOBRE"] = foto_base64("sobre.jpg", 800, 80)
-    d["FOTO_LOCAL"] = foto_base64("consultorio.jpg", 900, 80)
-    d["FOTO_SALA"] = foto_base64("sala.jpg", 900, 74)
-    d["FOTO_MACA"] = foto_base64("maca.jpg", 900, 74)
+    d["FOTO_HERO"] = foto_arquivo("hero.jpg", 900, 82)
+    d["FOTO_SOBRE"] = foto_arquivo("sobre.jpg", 800, 80)
+    d["FOTO_LOCAL"] = foto_arquivo("consultorio.jpg", 900, 80)
+    d["FOTO_SALA"] = foto_arquivo("sala.jpg", 900, 74)
+    d["FOTO_MACA"] = foto_arquivo("maca.jpg", 900, 74)
 
     html = (AQUI / "template.html").read_text(encoding="utf-8")
     for chave, valor in d.items():
