@@ -30,7 +30,7 @@ SANS = FONTES / "InstrumentSans-Regular.ttf"
 SANS_B = FONTES / "InstrumentSans-Bold.ttf"
 
 NOME_1, NOME_2 = "Camila", "M. S. Bagli"
-FRASE = ["Hipnose clínica,", "Constelação Sistêmica", "e Barras de Access"]
+FRASE = ["Fisioterapia, acupuntura,", "hipnose clínica, Constelação", "e Barras de Access"]
 CIDADE = ["Ribas do Rio Pardo/MS", "Presencial e online"]
 SELO = "Agende pelo WhatsApp"
 

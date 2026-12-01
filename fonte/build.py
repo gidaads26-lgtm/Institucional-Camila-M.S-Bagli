@@ -81,7 +81,7 @@ def main():
     d["TITULO"] = f'{d["NOME"]} | {d["PROFISSAO"]}'
     d["DESCRICAO"] = (
         f'{d["NOME"]}, fisioterapeuta e terapeuta integrativa em {d["CIDADE_UF"]} e online: '
-        "hipnose clínica, Constelação Sistêmica e Barras de Access."
+        "fisioterapia, RPG, acupuntura, hipnose clínica, Constelação Sistêmica e Barras de Access."
     )
     # A linha do CREFITO só aparece no rodapé quando o número estiver preenchido.
     d["CREFITO_TEXTO"] = f'<br>CREFITO-13: {d["CREFITO"]}' if d["CREFITO"] else ""
@@ -98,7 +98,7 @@ def main():
         "name": d["NOME"],
         "description": d["DESCRICAO"],
         "url": DOMINIO + "/",
-        "image": DOMINIO + "/og-image.jpg?v=3",
+        "image": DOMINIO + "/og-image.jpg?v=4",
         "telephone": "+" + d["WHATSAPP"],
         "address": {
             "@type": "PostalAddress",
