@@ -358,12 +358,6 @@ h3{font-size:1.3rem;line-height:1.25}
 .f-fachada img{object-position:38% 50%}
 .f-sala img{object-position:50% 32%}
 .f-maca img{object-position:50% 62%}
-.legenda{
-  position:absolute;left:1rem;bottom:1rem;padding:.45rem .85rem;
-  font-size:.86rem;font-weight:600;line-height:1.2;color:var(--ameixa);
-  background:rgba(255,253,251,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border-radius:.45rem .45rem 1rem .45rem;
-}
 .local .endereco{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .local .online{display:flex;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap}
 .local .online h3{margin:0;flex:none}
@@ -545,8 +539,6 @@ h3{font-size:1.3rem;line-height:1.25}
   .js .foto-local[data-revela].dentro,.js .foto-sobre[data-revela].dentro{clip-path:inset(0 0 0 0)}
   .js .foto-local img,.js .foto-sobre img{scale:1.18;transition:scale 1.6s var(--ease)}
   .js .dentro > img{scale:1}
-  .js .foto-local .legenda{opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease) .7s, transform .7s var(--ease) .7s}
-  .js .foto-local.dentro .legenda{opacity:1;transform:none}
 
   /* objetivos: a linha se desenha e o icone gira para o lugar */
   .js .objetivos li::before{transform:scaleX(0);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms + .1s)}
@@ -858,9 +850,9 @@ h3{font-size:1.3rem;line-height:1.25}
       <p class="intro" data-revela>Um espaço reservado e acolhedor, pensado para você chegar no seu tempo e se sentir à vontade para falar.</p>
       <div class="grade">
         <ul class="galeria carrossel" data-carrossel role="list" aria-label="Fotos do local de atendimento">
-          <li class="foto-local f-fachada" data-revela><img src="fotos/consultorio.jpg" loading="lazy" decoding="async" alt="Fachada do prédio da clínica Saúde & Cia, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"><span class="legenda">A fachada</span></li>
-          <li class="foto-local f-sala" data-revela><img src="fotos/sala.jpg" loading="lazy" decoding="async" alt="Sala de atendimento com mesa de madeira, poltronas de couro, estante com plantas e a maca ao fundo" width="1000" height="750"><span class="legenda">Sala de atendimento</span></li>
-          <li class="foto-local f-maca" data-revela><img src="fotos/maca.jpg" loading="lazy" decoding="async" alt="Maca com travesseiro branco, cortinas claras, planta e luz suave na sala de terapias" width="1000" height="874"><span class="legenda">Espaço das terapias</span></li>
+          <li class="foto-local f-fachada" data-revela><img src="fotos/consultorio.jpg" loading="lazy" decoding="async" alt="Fachada do prédio da clínica Saúde & Cia, com o letreiro dourado, as placas e a porta de vidro da entrada" width="900" height="1200"></li>
+          <li class="foto-local f-sala" data-revela><img src="fotos/sala.jpg" loading="lazy" decoding="async" alt="Sala de atendimento com mesa de madeira, poltronas de couro, estante com plantas e a maca ao fundo" width="1000" height="750"></li>
+          <li class="foto-local f-maca" data-revela><img src="fotos/maca.jpg" loading="lazy" decoding="async" alt="Maca com travesseiro branco, cortinas claras, planta e luz suave na sala de terapias" width="1000" height="874"></li>
         </ul>
         <div class="cartoes-local">
           <div class="endereco caixa" data-revela>
